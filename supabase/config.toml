@@ -1,0 +1,56 @@
+# Supabase configuration
+
+[project]
+id = "gmail-ai-assistant"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://localhost"
+
+[auth]
+enable_signup = true
+enable_anonymous_sign_ins = false
+# External OAuth providers
+external_google_enabled = true
+
+# JWT configuration
+[auth.jwt]
+secret = "super-secret-jwt-token-with-at-least-32-characters-long"
+exp = 3600
+
+# Email configuration
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+# SMS configuration
+[auth.sms]
+enable_signup = false
+enable_confirmations = false
+
+# External providers configuration
+[auth.external.google]
+enabled = true
+client_id = ""
+secret = ""
+redirect_uri = "http://localhost:54321/auth/v1/callback"
+
+[storage]
+enabled = true
+
+[storage.s3]
+bucket = "email-attachments"
+region = "us-east-1"
+endpoint = ""

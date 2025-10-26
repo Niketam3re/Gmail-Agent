@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "description": "MCP configuration for LangChain MCP Server",
+
+  "servers": {
+    "langchain-mcp": {
+      "command": "python3",
+      "args": ["langchain_mcp_server.py"],
+      "env": {
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}",
+        "LANGCHAIN_API_KEY": "${LANGCHAIN_API_KEY}",
+        "LANGCHAIN_PROJECT": "${LANGCHAIN_PROJECT:-langchain-mcp}"
+      },
+      "description": "LangChain operations with optional LangSmith tracing"
+    }
+  }
+}

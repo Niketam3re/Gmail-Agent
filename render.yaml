@@ -1,0 +1,44 @@
+services:
+  # Backend API Service
+  - type: web
+    name: gmail-assistant-api
+    runtime: node
+    region: oregon
+    plan: standard
+    buildCommand: cd backend && npm install && npm run build
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gmail-assistant-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_PUBSUB_TOPIC
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        value: https://gmail-assistant.vercel.app
+    healthCheckPath: /health
+
+databases:
+  - name: gmail-assistant-db
+    databaseName: gmail_assistant
+    user: gmail_assistant_user
+    region: oregon
+    plan: starter

@@ -1,0 +1,61 @@
+{
+  "name": "@gmail-assistant/backend",
+  "version": "1.0.0",
+  "description": "Backend API for AI Email Assistant",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "DOTENV_CONFIG_PATH=../.env nodemon --exec ts-node -r dotenv/config -r tsconfig-paths/register src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.67.0",
+    "@langchain/anthropic": "^1.0.0",
+    "@langchain/core": "^0.3.78",
+    "@langchain/openai": "^1.0.0",
+    "@pinecone-database/pinecone": "^6.1.2",
+    "@supabase/supabase-js": "^2.39.0",
+    "bull": "^4.12.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "google-auth-library": "^10.4.2",
+    "googleapis": "^130.0.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "langchain": "^0.3.36",
+    "morgan": "^1.10.0",
+    "openai": "^6.7.0",
+    "redis": "^4.6.12",
+    "winston": "^3.11.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/bull": "^4.10.0",
+    "@types/compression": "^1.7.5",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^1.2.1",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.4",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
